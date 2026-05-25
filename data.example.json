@@ -1,0 +1,19 @@
+{
+  "_comment": "复制为 data.json 并按需修改。data.json 已加入 .gitignore，不会被提交。",
+  "pythonPath": "python",
+  "proxy": "",
+  "outputDir": "YouTubeNotes",
+  "maxVideos": 5,
+  "languages": "en,zh-Hans,zh-CN,zh",
+  "enableAiSummary": false,
+  "aiProvider": "claude_cli",
+  "aiApiKey": "",
+  "channels": [
+    {
+      "name": "ExampleChannel",
+      "url": "https://www.youtube.com/@ExampleChannel"
+    }
+  ],
+  "autoUpdate": false,
+  "updateIntervalHours": 24
+}

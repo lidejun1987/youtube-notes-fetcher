@@ -1,0 +1,48 @@
+# Obsidian per-vault user data — NEVER commit
+data.json
+data.json.bak*
+backup/
+
+# YouTube cookies / login state — NEVER commit
+cookies.txt
+cookies/
+*.cookies
+
+# Python build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Node / Obsidian build (if you later add a build step)
+node_modules/
+.npm
+.eslintcache
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Local logs
+*.log
+debug.log

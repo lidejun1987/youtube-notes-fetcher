@@ -1,0 +1,15 @@
+{
+  "id": "youtube-notes-fetcher",
+  "name": "YouTube Notes Fetcher",
+  "version": "0.1.0",
+  "minAppVersion": "1.0.0",
+  "description": "Fetch YouTube transcripts and auto-generate Obsidian notes with AI summarization. Supports single-video fetch, channel subscriptions, and scheduled updates.",
+  "author": "lidejun1987",
+  "authorUrl": "https://github.com/lidejun1987",
+  "fundingUrl": {
+    "Afdian (爱发电)": "https://afdian.com/a/lidejun1987",
+    "WeChat / Alipay (赞赏页)": "https://github.com/lidejun1987/youtube-notes-fetcher/blob/main/SPONSORS.md",
+    "GitHub Sponsors": "https://github.com/sponsors/lidejun1987"
+  },
+  "isDesktopOnly": true
+}

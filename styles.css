@@ -1,0 +1,60 @@
+/* YouTube Notes Fetcher Plugin Styles */
+
+.youtube-notes-channel-list {
+    margin: 10px 0;
+}
+
+.youtube-notes-channel-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    background-color: var(--background-secondary);
+    border-radius: 6px;
+    gap: 10px;
+}
+
+.youtube-notes-channel-name {
+    font-weight: 600;
+    flex: 0 0 auto;
+    min-width: 100px;
+}
+
+.youtube-notes-channel-url {
+    flex: 1;
+    font-size: 0.85em;
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.youtube-notes-channel-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.youtube-notes-add-channel {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--background-modifier-border);
+}
+
+.youtube-notes-add-channel input {
+    flex: 1;
+}
+
+.youtube-notes-empty {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 20px;
+    font-style: italic;
+}
+
+.youtube-notes-modal-input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 12px;
+}
