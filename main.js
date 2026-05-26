@@ -59,7 +59,6 @@ status: 待整理
 class YouTubeNotesFetcherPlugin extends obsidian.Plugin {
 
     async onload() {
-        console.log('Loading YouTube Notes Fetcher plugin');
         await this.loadSettings();
 
         // 确保 Python 后端脚本存在
@@ -168,7 +167,6 @@ class YouTubeNotesFetcherPlugin extends obsidian.Plugin {
     }
 
     onunload() {
-        console.log('Unloading YouTube Notes Fetcher plugin');
         if (this.updateInterval) {
             clearInterval(this.updateInterval);
         }
@@ -360,7 +358,6 @@ class YouTubeNotesFetcherPlugin extends obsidian.Plugin {
                 } else {
                     const msg = `补抓完成：✅ 成功 ${result.fixed} / ❌ 失败 ${result.failed}（共扫描 ${result.missing} 个缺失）`;
                     new obsidian.Notice(msg, 8000);
-                    console.log('[YouTube Notes] 补抓详情', result);
                     if (result.failed > 0 && result.failed_list) {
                         console.warn('[YouTube Notes] 失败列表（前20个）：', result.failed_list);
                     }
@@ -408,7 +405,8 @@ class YouTubeNotesFetcherPlugin extends obsidian.Plugin {
                 stopOnExisting: true
             });
         }, intervalMs);
-        console.log(`YouTube Notes Fetcher: 自动更新已启动，每 ${this.settings.updateIntervalHours} 小时检查一次`);
+        // 让 Obsidian 在插件卸载时自动清理 interval（双保险，配合 onunload 中的 clearInterval）
+        this.registerInterval(this.updateInterval);
     }
 
     async confirmDialog(title, message) {
@@ -841,10 +839,8 @@ class YouTubeNotesSettingTab extends obsidian.PluginSettingTab {
         const { containerEl } = this;
         containerEl.empty();
 
-        containerEl.createEl('h2', { text: 'YouTube Notes Fetcher 设置' });
-
         // ===== Python 配置 =====
-        containerEl.createEl('h3', { text: '🐍 Python 配置' });
+        new obsidian.Setting(containerEl).setName('🐍 Python 配置').setHeading();
 
         new obsidian.Setting(containerEl)
             .setName('Python 路径')
@@ -868,7 +864,7 @@ class YouTubeNotesSettingTab extends obsidian.PluginSettingTab {
                 }));
 
         // ===== 输出配置 =====
-        containerEl.createEl('h3', { text: '📁 输出配置' });
+        new obsidian.Setting(containerEl).setName('📁 输出配置').setHeading();
 
         new obsidian.Setting(containerEl)
             .setName('输出目录')
@@ -901,7 +897,7 @@ class YouTubeNotesSettingTab extends obsidian.PluginSettingTab {
                 }));
 
         // ===== AI 总结 =====
-        containerEl.createEl('h3', { text: '🤖 AI 自动总结' });
+        new obsidian.Setting(containerEl).setName('🤖 AI 自动总结').setHeading();
 
         new obsidian.Setting(containerEl)
             .setName('启用 AI 总结')
@@ -939,7 +935,7 @@ class YouTubeNotesSettingTab extends obsidian.PluginSettingTab {
             });
 
         // ===== 定时更新 =====
-        containerEl.createEl('h3', { text: '⏰ 定时更新' });
+        new obsidian.Setting(containerEl).setName('⏰ 定时更新').setHeading();
 
         new obsidian.Setting(containerEl)
             .setName('启用自动更新')
@@ -964,7 +960,7 @@ class YouTubeNotesSettingTab extends obsidian.PluginSettingTab {
                 }));
 
         // ===== 笔记模板 =====
-        containerEl.createEl('h3', { text: '📝 笔记模板' });
+        new obsidian.Setting(containerEl).setName('📝 笔记模板').setHeading();
         containerEl.createEl('p', {
             text: '可用变量：{{title}} {{url}} {{author}} {{upload_date}} {{duration}} {{view_count}} {{description}} {{transcript}} {{ai_summary}} {{created}} {{fetched_at}}',
             cls: 'setting-item-description'
@@ -984,7 +980,7 @@ class YouTubeNotesSettingTab extends obsidian.PluginSettingTab {
             });
 
         // ===== 频道管理快捷按钮 =====
-        containerEl.createEl('h3', { text: '📺 订阅频道' });
+        new obsidian.Setting(containerEl).setName('📺 订阅频道').setHeading();
         new obsidian.Setting(containerEl)
             .setName('管理订阅频道')
             .addButton(btn => btn
